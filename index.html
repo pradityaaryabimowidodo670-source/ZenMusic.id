@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf4ff">
+<title>ZenMusic — Dengarkan dengan caramu</title>
+<style>
+:root{--bg:#eeeae0;--ink:#171713;--muted:#625f57;--line:#c9c2b5;--rust:#b64d2d;--screen:#090b0c;--soft:#e5dfd3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.wrap{width:min(1160px,calc(100% - 58px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#eeeae0ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:13px;font: bold 29px Georgia,serif;letter-spacing:-1px}
+.mark{height:42px;width:42px;border-radius:12px;background:#171713;color:#eeeae0;display:grid;place-items:center;font:25px Arial}
+nav{display:flex;gap:32px;align-items:center}nav a{font:12px monospace;letter-spacing:3px;text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--rust)}.download-link{border:1px solid var(--ink);border-radius:25px;padding:11px 16px;letter-spacing:1px}
+main{padding-bottom:40px}.intro{padding:55px 0 70px;border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--rust);font:12px monospace;letter-spacing:4px;text-transform:uppercase}
+h1{font:500 clamp(48px,7vw,86px)/.98 Georgia,serif;letter-spacing:-3px;margin:18px 0 20px;max-width:760px}
+.intro p{max-width:680px;color:var(--muted);font-size:19px;line-height:1.65}
+.meta{font:12px/1.9 monospace;letter-spacing:2.5px;color:var(--muted);margin-top:28px;text-transform:uppercase}
+.hero-shots{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;align-items:center}
+.shot-wrap{min-width:0}.phone{width:min(100%,320px);height:570px;margin:auto;background:#090b0c;color:#f6f4ef;border:2px solid #171713;border-radius:34px;padding:12px;box-shadow:inset 0 0 0 5px var(--bg),inset 0 0 0 7px #171713;overflow:hidden;position:relative}
+.phone-inner{height:100%;border-radius:24px;background:linear-gradient(160deg,#17191a,#070809 75%);padding:20px 14px 16px;overflow:hidden;display:flex;flex-direction:column}
+.status{font:10px monospace;color:#aaa;display:flex;justify-content:space-between;margin-bottom:30px}
+.screen-title{font-size:19px;font-weight:bold;margin:8px 0 17px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tile{background:#222629;border-radius:10px;padding:9px 7px;font-size:10px;display:flex;gap:7px;align-items:center;min-height:47px}
+.cover{width:33px;height:33px;border-radius:7px;background:linear-gradient(140deg,#b87c62,#292a2b);flex:none;display:grid;place-items:center}
+.section-label{font:12px monospace;letter-spacing:3px;color:var(--muted);margin:15px 0 35px;text-transform:uppercase}
+.section-label b{color:var(--rust);font-weight:normal}
+.mini{margin-top:auto;border:1px solid #777;border-radius:16px;padding:9px;display:flex;align-items:center;gap:9px;background:#25292bcc;font-size:10px}
+.mini .cover{width:35px;height:35px}.mini strong{display:block;font-size:11px}.mini button{border:0;border-radius:50%;width:29px;height:29px}
+.bottom{display:flex;justify-content:space-around;padding-top:16px;color:#aaa;font-size:17px}
+.big-cover{height:220px;border-radius:17px;background:linear-gradient(145deg,#a66e57,#3c2926,#111);display:grid;place-items:center;font-size:70px}
+.song-title{font-weight:bold;font-size:20px;margin-top:18px}.artist{font-size:12px;color:#aaa;margin-top:5px}
+.progress{height:3px;background:#555;margin:25px 0 8px}.progress:before{content:"";display:block;width:58%;height:3px;background:#eee}
+.player-controls{display:flex;justify-content:space-around;align-items:center;font-size:22px;margin:24px 0}
+.player-controls span:nth-child(3){background:#f4f2ed;color:#111;border-radius:50%;width:44px;height:44px;display:grid;place-items:center}
+.block{padding:72px 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:.75fr 1.25fr;gap:35px;margin-bottom:42px;align-items:start}
+h2{font:500 clamp(40px,5.2vw,66px)/1 Georgia,serif;letter-spacing:-2px;margin:14px 0}
+.desc{font-size:18px;line-height:1.7;color:var(--muted);max-width:650px}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;column-gap:55px}
+.feature{padding:28px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:72px 1fr;gap:15px}
+.number{color:var(--rust);font:17px monospace}.feature h3{font-size:25px;line-height:1.15;margin:0 0 13px}.feature p{font-size:16px;line-height:1.7;color:var(--muted);margin:0}
+.bullets{border-top:1px solid var(--line);margin-top:22px}
+.bullets div{padding:13px 0;border-bottom:1px solid var(--line);font:12px/1.6 monospace;letter-spacing:2px;color:#4f4b43}
+.bullets b{color:var(--rust);padding-right:12px}
+.showcase{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mini-phone{height:360px;background:#090b0c;border:2px solid #171713;border-radius:28px;padding:9px;box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 6px #171713}
+.mini-inner{height:100%;border-radius:20px;background:#101213;color:white;padding:20px 12px;overflow:hidden}
+.mini-inner .status{margin-bottom:22px}.mock-lyric{font-size:22px;font-weight:bold;line-height:1.45;margin-top:50px}.mock-lyric span{color:#777}
+.equalizer{height:110px;display:flex;gap:7px;align-items:center;justify-content:center;border:1px solid #34383a;border-radius:12px;margin:20px 0}
+.equalizer i{display:block;width:8px;border-radius:5px;background:#d6d2c9}
+.bar{height:13px;border-radius:8px;background:#303437;margin:12px 0}.bar:after{content:"";display:block;width:45%;height:100%;border-radius:8px;background:#eee}
+.poster{height:190px;border-radius:12px;background:linear-gradient(140deg,#55483e,#141719);display:grid;place-items:center;font:28px Georgia,serif;text-align:center;padding:20px}
+.download-panel{background:#171713;color:#f2efe7;border-radius:26px;padding:45px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.download-panel p{color:#bcb8ae;line-height:1.7;max-width:600px}
+.button{display:inline-block;background:#f2efe7;color:#171713;padding:15px 22px;border-radius:30px;text-decoration:none;font-weight:bold;white-space:nowrap}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:25px}details{border-top:1px solid var(--line);padding:19px 0}summary{cursor:pointer;font-weight:bold}details p{color:var(--muted);line-height:1.6}
+footer{padding:32px 0;color:var(--muted);font:12px monospace;letter-spacing:1px;display:flex;justify-content:space-between}
+@media(max-width:760px){.wrap{width:calc(100% - 34px)}.nav{height:70px}.brand{font-size:24px}.mark{width:36px;height:36px}nav{gap:13px}nav a:not(.download-link){display:none}.download-link{font-size:10px;padding:10px 12px}.intro{padding:42px 0 50px}.intro p{font-size:16px}.hero-shots{gap:10px;margin-top:28px}.phone{height:440px;padding:9px;border-radius:27px}.phone-inner{padding:15px 9px}.status{margin-bottom:22px}.big-cover{height:140px}.song-title{font-size:15px}.player-controls{font-size:17px;margin:17px 0}.player-controls span:nth-child(3){width:35px;height:35px}.section-label{font-size:10px;letter-spacing:2px;margin-bottom:25px}.block{padding:54px 0}.section-head{grid-template-columns:1fr;gap:10px}.desc{font-size:16px}.feature-list{grid-template-columns:1fr;column-gap:0}.feature{padding:23px 0;grid-template-columns:48px 1fr}.feature h3{font-size:22px}.feature p{font-size:15px}.showcase{grid-template-columns:1fr 1fr;gap:12px}.mini-phone{height:290px}.mini-inner{padding:15px 9px}.mock-lyric{font-size:17px;margin-top:28px}.download-panel{display:block;padding:30px 24px}.download-panel .button{margin-top:10px}.faq{grid-template-columns:1fr}footer{display:block;line-height:2}}
+@media(max-width:380px){.phone{height:405px}.tiles .tile{font-size:9px}.showcase{grid-template-columns:1fr}.mini-phone{width:min(100%,270px);margin:auto}}
+
+/* ZENMUSIC BLUE / APPLE-INSPIRED POLISH */
+:root{--bg:#f4f9ff;--ink:#101827;--muted:#62738a;--line:#d8e6f5;--rust:#2878df;--soft:#e7f2ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:linear-gradient(145deg,#dceeff 0%,#f8fbff 34%,#ffffff 68%,#e9f4ff 100%);background-attachment:fixed;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:-.018em}
+header{background:rgba(247,251,255,.78);border-bottom:1px solid rgba(190,215,242,.65);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px)}
+.brand{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:750;letter-spacing:-1.5px}
+.mark{background:linear-gradient(145deg,#55a6ff,#1764c9);color:white;box-shadow:0 8px 22px #3988e544}
+nav a{font-family:inherit;font-weight:650;letter-spacing:.11em;font-size:11px;transition:color .25s ease,transform .25s ease}
+nav a:hover{color:#176bd1;transform:translateY(-2px)}
+.download-link{border-color:#9fc8f5;background:rgba(255,255,255,.58)}
+.intro{border-bottom-color:var(--line)}
+.eyebrow,.section-label b,.number,.bullets b{color:#2878df}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:760;letter-spacing:-.065em}
+h1{line-height:.99}
+h2{line-height:1.02}
+.intro p,.desc,.feature p{color:#61738a}
+.meta,.eyebrow,.section-label,.bullets div,footer{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;letter-spacing:.13em}
+.phone,.mini-phone{box-shadow:0 28px 65px rgba(27,68,119,.19),inset 0 0 0 5px #eaf4ff,inset 0 0 0 7px #17191d}
+.phone{animation:phoneFloat 7s ease-in-out infinite}
+.shot-wrap:nth-child(2) .phone{animation-delay:-3.5s}
+.big-cover{background:linear-gradient(145deg,#79baff,#245b9e 58%,#101b2c)}
+.cover{background:linear-gradient(140deg,#8bc7ff,#2467b9 72%,#172b49)}
+.tile{background:#1d2734}
+.feature{border-top-color:rgba(166,196,228,.65);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.feature:hover{transform:translateY(-4px)}
+.bullets{border-top-color:rgba(166,196,228,.65)}
+.bullets div{border-bottom-color:rgba(166,196,228,.65)}
+.block{border-bottom-color:var(--line)}
+.download-panel{background:linear-gradient(120deg,#123f79 0%,#176bc5 54%,#5aa9f5 100%);box-shadow:0 24px 55px rgba(35,104,177,.2)}
+.download-panel .eyebrow{color:#b9ddff!important}
+.button{background:#fff;color:#1456a0;box-shadow:0 8px 22px rgba(3,30,67,.18);transition:transform .25s ease,box-shadow .25s ease}
+.button:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(3,30,67,.24)}
+summary{transition:color .2s ease}summary:hover{color:#2878df}
+details{border-top-color:var(--line)}
+footer{color:#71839a}
+.intro,.block,footer{animation:softRise .8s cubic-bezier(.2,.7,.2,1) both}
+.block:nth-of-type(2){animation-delay:.08s}.block:nth-of-type(3){animation-delay:.15s}.block:nth-of-type(4){animation-delay:.22s}
+@keyframes phoneFloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-12px) rotate(.5deg)}}
+@keyframes softRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover){.mini-phone{transition:transform .35s ease,box-shadow .35s ease}.mini-phone:hover{transform:translateY(-7px);box-shadow:0 30px 65px rgba(27,68,119,.23),inset 0 0 0 5px #eaf4ff,inset 0 0 0 7px #17191d}}
+@media(max-width:760px){body{background:linear-gradient(155deg,#e3f1ff 0%,#f8fbff 48%,#eaf4ff 100%);background-attachment:fixed}.phone{animation-duration:8s}.feature:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* V4: stronger typography and clearer contrast */
+body{font-weight:500;color:#0b1b31}
+.brand{font-weight:850}
+nav a{font-weight:750;color:#142b49}
+h1{font-weight:850;letter-spacing:-.055em}
+h2{font-weight:850;letter-spacing:-.045em}
+h3,.feature h3{font-weight:800;color:#102746}
+.intro p,.desc,.feature p,details p,.download-panel p{color:#334b68;font-weight:550}
+.eyebrow{font-weight:800;color:#145db8;letter-spacing:.10em}
+.meta,.section-label,.bullets div,footer{font-weight:750;color:#38516f}
+.number{font-weight:800}
+.bullets div{color:#29425f}
+summary{font-weight:800;color:#102746;font-size:16px}
+.tile{font-size:12px;font-weight:700;color:#fff}
+.screen-title{font-size:21px;font-weight:850}
+.song-title{font-weight:850}
+.artist{font-weight:600}
+.mini,.mini strong{font-weight:700}
+.section-label{font-size:12px}
+.button{font-weight:850}
+.download-panel{background:linear-gradient(135deg,#102d52,#174d87);box-shadow:0 22px 55px rgba(20,75,135,.18)}
+.download-panel .eyebrow{color:#b9dcff!important}
+.download-panel h2{color:#fff}
+.download-panel p{color:#e0edff}
+.faq details{border-top-color:#b8cfe8}
+.phone-inner,.mini-inner{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+.phone-inner{background:linear-gradient(160deg,#1b2b40,#080f1a 78%)}
+.mini-inner{background:linear-gradient(160deg,#1c2d43,#080f1a)}
+.cover{background:linear-gradient(140deg,#64b6ff,#1e5797)}
+.poster{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-weight:850;background:linear-gradient(140deg,#5ca9f4,#173d70)}
+/* Make small screen copy legible too */
+@media(max-width:760px){
+ .intro p,.desc,.feature p,details p,.download-panel p{font-size:16px;line-height:1.65}
+ .feature h3{font-size:23px;font-weight:850}
+ .tile{font-size:10px;font-weight:750}
+ .section-label,.meta,.bullets div{letter-spacing:.07em}
+}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top"><span class="mark">♫</span> ZenMusic</a>
+<nav><a href="#fitur">FITUR</a><a href="#tampilan">TAMPILAN</a><a href="#faq">FAQ</a><a class="download-link" href="#download">UNDUH</a></nav>
+</div></header>
+<main id="top">
+<section class="intro wrap">
+<div class="eyebrow">RUANG MUSIK PERSONAL · ZENMUSIC</div>
+<h1>Temukan lagu.<br><span style="color:var(--rust)">Rasakan ceritanya.</span></h1>
+<p>Semua yang kamu butuhkan untuk menikmati musik, dalam satu tempat. Dengarkan, ikuti liriknya, atur suaranya, dan simpan lagu yang selalu ingin kamu putar lagi.</p>
+<div class="meta">ANDROID · PEMUTAR MUSIK · DIBUAT UNTUK PECINTA MUSIK</div>
+<div class="hero-shots">
+<div class="shot-wrap"><div class="phone"><div class="phone-inner">
+<div class="status"><span>09:41</span><span>◆ ◉ ▰</span></div><div class="screen-title">Selamat datang</div>
+<div class="tiles">
+<div class="tile"><span class="cover">♫</span>Viva La Vida</div><div class="tile"><span class="cover">♪</span>Uptown Funk</div>
+<div class="tile"><span class="cover">♫</span>All of Me</div><div class="tile"><span class="cover">♪</span>Never Give Up</div>
+</div>
+<div style="font-size:13px;font-weight:bold;margin:22px 0 10px">Lanjutkan mendengarkan</div>
+<div style="height:105px;border-radius:14px;background:linear-gradient(135deg,#789b8b,#293c39);display:grid;place-items:center;font:24px Georgia">ZEN SESSIONS</div>
+<div class="mini"><span class="cover">♫</span><span style="flex:1"><strong>Counting Stars</strong>OneRepublic</span><b>♡</b><b>▶</b></div>
+<div class="bottom"><span>⌂</span><span>⌕</span><span>♫</span><span>●</span></div>
+</div></div><div class="section-label"><b>A</b> BERANDA</div></div>
+<div class="shot-wrap"><div class="phone"><div class="phone-inner">
+<div class="status"><span>09:41</span><span>◆ ◉ ▰</span></div><div style="font-size:10px;color:#aaa;margin-bottom:10px">SEDANG DIPUTAR</div>
+<div class="big-cover">♫</div><div class="song-title">Midnight Memories</div><div class="artist">ZenMusic Session</div>
+<div class="progress"></div><div style="display:flex;justify-content:space-between;color:#999;font-size:9px"><span>2:10</span><span>−1:48</span></div>
+<div class="player-controls"><span>⇄</span><span>◀</span><span>Ⅱ</span><span>▶</span><span>↻</span></div>
+<div style="display:flex;justify-content:space-around;color:#aaa;margin-top:auto;font-size:17px"><span>▤</span><span>☷</span><span>↗</span><span>☾</span></div>
+</div></div><div class="section-label"><b>B</b> PEMUTAR</div></div>
+</div></section>
+<section class="block wrap" id="fitur"><div class="section-head"><div><div class="eyebrow">FITUR ZENMUSIC</div><h2>Yang bisa kamu lakukan.</h2></div><p class="desc">Bukan cuma memutar lagu. ZenMusic membawa kontrol, koleksi, dan detail musik lebih dekat ke pengalaman mendengarkanmu.</p></div>
+<div class="feature-list">
+<article class="feature"><div class="number">01</div><div><h3>Lirik yang mengikuti lagu</h3><p>Nikmati lirik live yang bergerak mengikuti musik, per kata atau per baris, agar setiap bagian lagu terasa lebih dekat.</p><div class="bullets"><div><b>+</b> LIRIK LIVE PER KATA ATAU PER BARIS</div><div><b>+</b> TAMPILAN LIRIK YANG BISA DISESUAIKAN</div><div><b>+</b> TERJEMAHAN LIRIK (JIKA TERSEDIA)</div></div></div></article>
+<article class="feature"><div class="number">02</div><div><h3>Mini-player bergaya Liquid Glass</h3><p>Kontrol lagu dari tampilan ringkas yang transparan, tanpa harus selalu membuka layar pemutar penuh.</p><div class="bullets"><div><b>+</b> KONTROL PUTAR DAN JEDA</div><div><b>+</b> AKSES CEPAT KE PEMUTAR</div><div><b>+</b> TAMPILAN KACA TRANSLUSEN</div></div></div></article>
+<article class="feature"><div class="number">03</div><div><h3>Playlist milikmu sendiri</h3><p>Susun lagu berdasarkan suasana, aktivitas, atau momen yang ingin kamu simpan.</p><div class="bullets"><div><b>+</b> BUAT DAN KELOLA PLAYLIST</div><div><b>+</b> SIMPAN LAGU FAVORIT</div></div></div></article>
+<article class="feature"><div class="number">04</div><div><h3>Antrean dan riwayat pemutaran</h3><p>Atur lagu berikutnya dan temukan kembali musik yang pernah kamu dengarkan.</p><div class="bullets"><div><b>+</b> QUEUE / ANTREAN LAGU</div><div><b>+</b> RIWAYAT PEMUTARAN</div></div></div></article>
+<article class="feature"><div class="number">05</div><div><h3>Equalizer yang mudah diatur</h3><p>Sesuaikan karakter audio lewat preset atau pengaturan bass, vokal, dan treble.</p><div class="bullets"><div><b>+</b> PRESET SUARA</div><div><b>+</b> KONTROL BASS, VOKAL, TREBLE</div></div></div></article>
+<article class="feature"><div class="number">06</div><div><h3>Gaya suara pilihan</h3><p>Eksplorasi nuansa audio seperti slowed, reverb, lo-fi, nightcore, dan lainnya.</p><div class="bullets"><div><b>+</b> PILIHAN EFEK AUDIO</div><div><b>+</b> PENGATURAN LANGSUNG DARI PEMUTAR</div></div></div></article>
+<article class="feature"><div class="number">07</div><div><h3>Bagikan lirik favorit</h3><p>Pilih bagian lirik dan ubah menjadi visual untuk dibagikan ke teman atau media sosial.</p><div class="bullets"><div><b>+</b> PILIH GAYA KARTU LIRIK</div><div><b>+</b> FORMAT GAMBAR UNTUK DIBAGIKAN</div></div></div></article>
+<article class="feature"><div class="number">08</div><div><h3>Kenali lagu di sekitarmu</h3><p>Bantu identifikasi lagu yang sedang terdengar melalui fitur pengenalan musik.</p><div class="bullets"><div><b>+</b> PENGENALAN MUSIK</div><div><b>+</b> LIHAT HASIL PENCARIAN LAGU</div></div></div></article>
+<article class="feature"><div class="number">09</div><div><h3>Recap perjalanan musik</h3><p>Lihat rangkuman lagu dan artis yang menemani waktu mendengarkanmu.</p><div class="bullets"><div><b>+</b> RINGKASAN MUSIK</div><div><b>+</b> KILAS BALIK LAGU FAVORIT</div></div></div></article>
+</div></section>
+<section class="block wrap" id="tampilan"><div class="section-head"><div><div class="eyebrow">DETAIL PENGALAMAN</div><h2>Setiap detail punya tempat.</h2></div><p class="desc">Antarmuka gelap untuk fokus pada musik, dipadukan dengan elemen transparan dan kontrol yang sederhana.</p></div>
+<div class="showcase">
+<div><div class="mini-phone"><div class="mini-inner"><div class="status"><span>09:41</span><span>◆ ▰</span></div><div style="font-size:10px;color:#aaa">LIVE LYRICS</div><div class="mock-lyric"><span>And if you close your eyes</span><br>This is where the music<br><span>takes you home</span></div><div class="mini" style="margin-top:35px"><span class="cover">♫</span><span style="flex:1"><strong>Now Playing</strong>ZenMusic</span>Ⅱ</div></div></div><div class="section-label"><b>01</b> LIRIK LIVE</div></div>
+<div><div class="mini-phone"><div class="mini-inner"><div class="status"><span>09:41</span><span>◆ ▰</span></div><div style="font-size:13px">Equalizer</div><div class="equalizer"><i style="height:28px"></i><i style="height:65px"></i><i style="height:88px"></i><i style="height:48px"></i><i style="height:74px"></i><i style="height:35px"></i><i style="height:57px"></i></div><div style="font-size:11px;color:#aaa">Bass</div><div class="bar"></div><div style="font-size:11px;color:#aaa">Vokal</div><div class="bar"></div><div style="font-size:11px;color:#aaa">Treble</div><div class="bar"></div></div></div><div class="section-label"><b>02</b> EQUALIZER</div></div>
+<div><div class="mini-phone"><div class="mini-inner"><div class="status"><span>09:41</span><span>◆ ▰</span></div><div style="font-size:12px;margin-bottom:15px">Bagikan musik</div><div class="poster">Your sound<br><span style="font-size:14px">your story.</span></div><div style="font-size:11px;color:#aaa;margin-top:15px">Pilih gaya visual untuk momen musikmu.</div></div></div><div class="section-label"><b>03</b> KARTU MUSIK</div></div>
+</div></section>
+<section class="block wrap" id="download"><div class="download-panel"><div><div class="eyebrow" style="color:#d47c5e">ZENMUSIC UNTUK ANDROID</div><h2>Siap menemani playlist-mu?</h2><p>Halaman download resmi ZenMusic. File APK akan ditambahkan setelah versi aplikasi siap dibagikan.</p></div><a class="button" href="javascript:void(0)" onclick="alert('APK ZenMusic belum tersedia. Tombol ini akan aktif setelah file resmi diunggah.')">APK SEGERA HADIR</a></div></section>
+<section class="block wrap" id="faq"><div class="section-head"><div><div class="eyebrow">FAQ</div><h2>Yang perlu kamu tahu.</h2></div><p class="desc">Informasi dasar seputar aplikasi dan ketersediaan download.</p></div><div class="faq">
+<details><summary>Apakah ZenMusic sudah bisa diunduh?</summary><p>Belum. File APK resmi belum ditambahkan. Tombol download akan aktif setelah file tersedia.</p></details>
+<details><summary>Untuk perangkat apa ZenMusic dibuat?</summary><p>Website ini disiapkan untuk versi Android. Informasi kompatibilitas akan dicantumkan bersama rilis aplikasi.</p></details>
+<details><summary>Di mana alamat resmi ZenMusic?</summary><p>Domain yang direncanakan adalah zenmusic.id. Domain perlu didaftarkan dan dihubungkan ke hosting agar dapat diakses publik.</p></details>
+<details><summary>Bagaimana melihat pembaruan?</summary><p>Informasi versi dan catatan rilis akan ditampilkan di halaman ini saat aplikasi diperbarui.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><span>© 2026 ZENMUSIC</span><span>MUSIC, IN YOUR OWN WAY.</span></footer>
+</body></html>
